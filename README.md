@@ -40,6 +40,45 @@ The network consist of:
  | 60 | IP_PHONES_VOICE |
  | 99 | MANAGEMENT |
 
+ # Key Features
+ - Dynamic IP Assignment using DHCP
+ - Secure Remote Access using SSH
+ - Wireless Connectivity
+ - Inter-VLAN Communication
+ - Network Segmentation
+ - Telephone service
+ - Layer 2 and 3 security
+
+   # Skills Demonstrated
+   - Enterprise Network Design
+   - Switching Technologies
+   - Routing Technologies
+   - Wireless Networking
+   - IP Phone Technologies
+
+# Challenges Encountered
+i. VLAN 30 ( Reception ) was communicating with devices in its Vlan, but connections to other Vlans failed, even after configuring trunk and inter-vlan routing
+ii. VLAN 50 ( Guest_Wifi ) initially wasn't connecting to the Access point. The login credentials were provided but connections still failed
+iii. Internal networks couldn't reach the Edge router. Pings to the IP address of the Edge router failed on several occasions.
+
+# Solution / Troubleshooting process
+i. First, i used the command ' show interface trunk ' to verify if VLAN 30's traffic was allowed on the trunk and i realized that it was allowed and active in the management domain but was not allowed on the trunk link.
+  Secondly, i used the ' switchport trunk allowed vlan 30 ' command on the trunk interface to permit Vlan 30. 
+  After these process, VLAN 30 started communicating with other devices in different subnets / vlans on the network.
+ii.  After proper examination, i realized that i was using lower cases for my PSK password instead of capital letters. 
+    It was corrected by using upper case letters for clients device login as configured on the Access point.
+iii. I observed that devices could reach the SVIs of the Distribution layer switch but couldn't reach the Edge router.
+     So, i used the ' show ip route ' command on the router. From the output, i noticed that the router doesn't have the Static route            configured on the Distribution Multilayer switch. This was why internal network devices couldn't reach the Edge router.
+     A Static route was configured on the router pointing towards the MLS switch's connection as its next hop. 
+
+
+
+
+
+
+
+    
+    
 
 
 
