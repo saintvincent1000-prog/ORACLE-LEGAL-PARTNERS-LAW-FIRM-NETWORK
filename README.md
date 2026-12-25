@@ -17,3 +17,44 @@ This project demonstrates the design and implementation of an enterprise campus 
 - VTP
 - Telephony-service
 - Static route
+
+# Network Design
+The network consist of:
+- 1 Edge Router
+- 1 Distribution Layer Switch
+- 1 Access Switch
+- 1 Access Point
+- 1 Printer
+- 5 Telephones
+- 5 PCs
+- 5 Laptops
+
+# VLAN Structure
+ | VLAN | NAMES |
+ | --- | --- |
+ | 10 | ATTORNEY |
+ | 20 | PARALEGAL |
+ | 30 | RECEPTION |
+ | 40 | PRINTERS |
+ | 50 | GUEST _ WIFI |
+ | 60 | IP_PHONES_VOICE |
+ | 99 | MANAGEMENT |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
