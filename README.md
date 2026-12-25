@@ -57,24 +57,18 @@ The network consist of:
    - IP Phone Technologies
 
 # Challenges Encountered
-I. VLAN 30 ( Reception ) was communicating with devices in its Vlan, but connections to other Vlans failed, even after configuring trunk and inter-vlan routing
-ii. VLAN 50 ( Guest_Wifi ) initially wasn't connecting to the Access point. The login credentials were provided but connections still failed
-iii. Internal networks couldn't reach the Edge router. Pings to the IP address of the Edge router failed on several occasions.
+1. VLAN 30 ( Reception ) was communicating with devices in its Vlan, but connections to other Vlans failed, even after configuring trunk and inter-vlan routing
+2. VLAN 50 ( Guest_Wifi ) initially wasn't connecting to the Access point. The login credentials were provided but connections still failed
+3. Internal networks couldn't reach the Edge router. Pings to the IP address of the Edge router failed on several occasions.
 
 # Solution / Troubleshooting process
-I. First, i used the command ' show interface trunk ' to verify if VLAN 30's traffic was allowed on the trunk and i realized that it was allowed and active in the management domain but was not allowed on the trunk link.
-
-  Secondly, i used the ' switchport trunk allowed vlan 30 ' command on the trunk interface to permit Vlan 30. 
-  After these process, VLAN 30 started communicating with other devices in different subnets / vlans on the network.
-  
-II.  After proper examination, i realized that i was using lower cases for my PSK password instead of capital letters. 
-    It was corrected by using upper case letters for clients device login as configured on the Access point.
-    
-III. I observed that devices could reach the SVIs of the Distribution layer switch but couldn't reach the Edge router.
-
-     So, i used the ' show ip route ' command on the router. From the output, i noticed that the router doesn't have the Static route            configured on the Distribution Multilayer switch. This was why internal network devices couldn't reach the Edge router.
-     
-     A Static route was configured on the router pointing towards the MLS switch's connection as its next hop. 
+1. I used the command ' show interface trunk ' to verify if VLAN 30's traffic was allowed on the trunk and i realized that it was allowed and active in the management domain but was not allowed on the trunk link. Then, i used the ' switchport trunk allowed vlan 30 ' command on the trunk interface to permit Vlan 30.
+After these process, VLAN 30 started communicating with other devices in different subnets / vlans on the network.
+2. After proper examination, i realized that i was using lower cases for my PSK password instead of capital letters. 
+ I corrected it by using upper case letters for clients device login as configured on the Access point.
+3. I observed that devices could reach the SVIs of the Distribution layer switch but couldn't reach the Edge router.
+ So, i used the ' show ip route ' command on the router. From the output, i noticed that the router doesn't have a Static route            configured. This was why internal network devices couldn't reach the Edge router.
+ A Static route was configured on the router pointing towards the MLS switch's p2p connection as its next hop. This solves the issue and connection began to flow across board.
 
 
 
